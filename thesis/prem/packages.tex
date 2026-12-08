@@ -1,0 +1,59 @@
+% ============================================================
+% packages.tex  –  All LaTeX packages for Knowlix AI Thesis
+% ============================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}                  % Times New Roman font
+\usepackage{geometry}
+    \geometry{a4paper, top=25mm, bottom=25mm, left=35mm, right=20mm}
+
+\usepackage{setspace}               % Line spacing (1.5)
+\usepackage{ragged2e}               % \justifying
+\usepackage{graphicx}               % Images
+\usepackage{float}                  % Figure/table placement [H]
+\usepackage{booktabs}               % Professional tables
+\usepackage{longtable}              % Multi-page tables
+\usepackage{array}                  % Table column formatting
+\usepackage{multirow}               % Multi-row cells
+\usepackage{amsmath,amssymb}        % Math
+\usepackage{hyperref}               % Hyperlinks in PDF
+    \hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue}
+\usepackage[acronym,toc]{glossaries}% Abbreviations / Glossary
+\usepackage{fancyhdr}               % Custom headers/footers
+\usepackage{titlesec}               % Chapter/section heading formatting
+\usepackage{tocloft}                % TOC customisation
+\usepackage{caption}                % Caption formatting
+\usepackage{subcaption}             % Sub-figures
+\usepackage{listings}               % Code listings
+\usepackage{xcolor}                 % Colours
+\usepackage{enumitem}               % List customisation
+\usepackage{cite}                   % Citation grouping
+\usepackage{url}                    % URL line-breaking
+\usepackage{microtype}              % Typographic improvements
+
+% ── Chapter heading style ───────────────────────────────────
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{16}{18}\bfseries\centering}
+  {CHAPTER \thechapter}{0pt}
+  {\fontsize{16}{18}\bfseries\MakeUppercase}
+
+\titleformat{\section}
+  {\normalfont\fontsize{14}{16}\bfseries}{\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{14}\bfseries}{\thesubsection}{1em}{}
+
+% ── Custom page style ────────────────────────────────────────
+\fancypagestyle{projectstyle}{%
+    \fancyhf{}
+    \fancyhead[L]{\small\leftmark}
+    \fancyhead[R]{\small Knowlix AI}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+}
+
+% ── Bibliography style ───────────────────────────────────────
+\bibliographystyle{IEEEtran}
+
+\makeglossaries

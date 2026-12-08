@@ -1,0 +1,377 @@
+================================================================================
+     KNOWLIX AI — TOOLS AND TECHNOLOGIES USED
+================================================================================
+A comprehensive listing of every tool, framework, library, language, and service
+used across the Knowlix AI platform, organized by category.
+================================================================================
+
+
+================================================================================
+1. PROGRAMMING LANGUAGES
+================================================================================
+
+  • Python 3.11+         Backend application logic, AI/ML pipeline,
+                          document processing, and API server
+  • TypeScript           Frontend application code with static type checking
+  • JavaScript (ES2022)  Frontend runtime, Next.js configuration files
+  • SQL                  Supabase PostgreSQL schema, migrations, RLS policies,
+                          triggers, and indexes
+  • LaTeX                Thesis documentation and report compilation
+  • CSS / Tailwind       UI styling and responsive layout
+
+
+================================================================================
+2. FRONTEND TECHNOLOGIES
+================================================================================
+
+  ┌────────────────────────────┬──────────────────────────────────────────┐
+  │ Tool / Technology         │ Purpose                                  │
+  ├────────────────────────────┼──────────────────────────────────────────┤
+  │ Next.js 14.1.0             │ React framework (App Router) for SSR /   │
+  │                            │ SSG / ISR — primary web framework        │
+  │ React 18.2.0               │ UI component library (hooks, suspense)   │
+  │ TypeScript 5.3.3           │ Strict typing for safer refactoring      │
+  │ Tailwind CSS 3.4.1         │ Utility-first CSS framework              │
+  │ PostCSS 8.4.35             │ CSS transformation pipeline               │
+  │ Autoprefixer 10.4.17       │ Vendor prefix automation                  │
+  │ Axios 1.6.7                │ HTTP client for backend API calls        │
+  │                            │ (Bearer JWT injection)                    │
+  │ @supabase/supabase-js 2.39 │ Supabase client — auth session,          │
+  │                            │ token refresh, real-time subscriptions   │
+  │ lucide-react 0.330.0       │ Modern SVG icon set (accessible)        │
+  │ clsx 2.1.0                 │ Conditional className composition        │
+  │ tailwind-merge 2.2.1       │ Conflicting Tailwind class resolver      │
+  │ Node.js 18+                │ JavaScript runtime for Next.js dev/build │
+  │ npm                        │ Package manager                          │
+  └────────────────────────────┴──────────────────────────────────────────┘
+
+
+================================================================================
+3. BACKEND TECHNOLOGIES
+================================================================================
+
+  ┌────────────────────────────┬──────────────────────────────────────────┐
+  │ Tool / Technology         │ Purpose                                  │
+  ├────────────────────────────┼──────────────────────────────────────────┤
+  │ FastAPI 0.135.2             │ Async Python web framework — REST API   │
+  │                            │ server with automatic OpenAPI docs       │
+  │ Pydantic 2.6+               │ Data validation + JSON serialisation    │
+  │                            │ (request/response schemas)               │
+  │ pydantic-settings 2.1+     │ .env configuration loader (BaseSettings)│
+  │ Uvicorn 0.42.0              │ ASGI web server with hot-reload (--reload)│
+  │ uvicorn[standard]           │ Includes uvloop, httptools, websockets  │
+  │ PyJWT 2.8+                  │ JWT decoding for fallback auth path      │
+  │ python-multipart 0.0.9      │ Multipart file upload handling           │
+  │ Python 3.11+                │ Core language runtime                    │
+  └────────────────────────────┴──────────────────────────────────────────┘
+
+
+================================================================================
+4. AI / ML / LLM TECHNOLOGIES
+================================================================================
+
+  ┌────────────────────────────┬──────────────────────────────────────────┐
+  │ Tool / Technology         │ Purpose                                  │
+  ├────────────────────────────┼──────────────────────────────────────────┤
+  │ LangGraph                   │ StateGraph DAG — multi-agent pipeline    │
+  │                            │ orchestration (7 specialised agents)      │
+  │ LangChain                   │ LLM abstraction layer, document loaders  │
+  │ langchain-community          │ HuggingFaceEmbeddings integration        │
+  │ langchain-core              │ Base abstractions (Runnable, messages)   │
+  │ langchain-groq 1.1.3        │ LangChain-compatible Groq chat models     │
+  │ Groq Python SDK 0.37.1       │ Primary LLM API client (fast inference) │
+  │                            │ Models: qwen3.8-27b · allam-2-7b ·       │
+  │                            │ gpt-oss-20b · gpt-oss-120b                │
+  │ sentence-transformers        │ Local embedding models — all-MiniLM-L6-v2│
+  │                            │ (384-dim, CPU, no API key)                │
+  │ HuggingFace Hub             │ Model hosting for SentenceTransformers   │
+  │ langchain-google-genai       │ (optional) Gemini embeddings fallback   │
+  │ Google Gemini API           │ (optional) gemini-embedding-001 fallback │
+  └────────────────────────────┴──────────────────────────────────────────┘
+
+
+================================================================================
+5. VECTOR DATABASE
+================================================================================
+
+  ┌────────────────────────────┬──────────────────────────────────────────┐
+  │ Tool / Technology         │ Purpose                                  │
+  ├────────────────────────────┼──────────────────────────────────────────┤
+  │ ChromaDB 0.4.22+            │ Open-source vector database             │
+  │                            │ Collection: knowlix_document_chunks      │
+  │                            │ Index: HNSW (Hierarchical Navigable      │
+  │                            │   Small World) with cosine distance       │
+  │                            │ Local persistent storage (data/chroma/)   │
+  │                            │ Metadata filtering (user_id isolation)   │
+  │                            │ Exact-match: $contains substring filter   │
+  │                            │ Semantic: vector cosine similarity query  │
+  └────────────────────────────┴──────────────────────────────────────────┘
+
+
+================================================================================
+6. RELATIONAL DATABASE & AUTHENTICATION
+================================================================================
+
+  ┌────────────────────────────┬──────────────────────────────────────────┐
+  │ Tool / Technology         │ Purpose                                  │
+  ├────────────────────────────┼──────────────────────────────────────────┤
+  │ Supabase (cloud platform)  │ Managed PostgreSQL + Auth + Storage      │
+  │ PostgreSQL (Supabase)      │ Relational DB — 5 tables:               │
+  │                            │ profiles · documents · document_chunks  │
+  │                            │ conversations · messages                  │
+  │ Row Level Security (RLS)   │ auth.uid() = user_id on every table      │
+  │                            │ (defence-in-depth data isolation)        │
+  │ Supabase Auth              │ JWT-based authentication (email/password)│
+  │                            │ Token validated via auth.get_user()     │
+  │ Supabase Storage           │ (configured) document bucket (private)   │
+  │ PostgreSQL Triggers        │ on_auth_user_created → auto profile row  │
+  │ Supabase Python Client     │ Backend CRUD operations on all tables    │
+  └────────────────────────────┴──────────────────────────────────────────┘
+
+
+================================================================================
+7. DOCUMENT PROCESSING LIBRARIES
+================================================================================
+
+  ┌────────────────────────────┬──────────────────────────────────────────┐
+  │ Tool / Technology         │ Purpose                                  │
+  ├────────────────────────────┼──────────────────────────────────────────┤
+  │ PyMuPDF (fitz) 1.23+        │ High-fidelity PDF text extraction with   │
+  │                            │ page-level layout analysis                │
+  │ python-docx 1.1+           │ DOCX/DOC paragraph extraction            │
+  │ openpyxl 3.1+              │ XLSX/XLS workbook parsing — sheet,       │
+  │                            │ header detection, cell values            │
+  │ Python csv (stdlib)        │ CSV parsing with dialect sniffing        │
+  │                            │ (delimiters: , ; TAB |)                   │
+  │ re (Python stdlib)         │ Regular expressions for ID extraction     │
+  │                            │ and tabular row-format detection          │
+  │ xlrd 2.0.1                 │ Legacy .xls support                       │
+  │ openpyxl + xlrd             │ Combined Excel coverage (.xls/.xlsx)     │
+  └────────────────────────────┴──────────────────────────────────────────┘
+
+
+================================================================================
+8. DATA & UTILITIES
+================================================================================
+
+  ┌────────────────────────────┬──────────────────────────────────────────┐
+  │ Tool / Technology         │ Purpose                                  │
+  ├────────────────────────────┼──────────────────────────────────────────┤
+  │ pandas 2.0+                │ (available) Dataframe operations for    │
+  │                            │ tabular pre-processing                   │
+  │ python-dotenv 1.0+          │ .env file loading (used via pydantic)    │
+  │ uuid (stdlib)              │ Document + chunk ID generation (UUID4)  │
+  │ logging (stdlib)            │ Structured logging (knowlix.* namespace)│
+  │ datetime (stdlib)           │ ISO-8601 timestamps for DB records       │
+  │ hashlib (stdlib)            │ Deterministic hash embedding fallback    │
+  │ math (stdlib)              │ Vector normalisation (L2 norm)           │
+  │ os / pathlib (stdlib)      │ Filesystem operations, path handling     │
+  │ typing (stdlib)            │ TypedDict for AgentState, type hints     │
+  └────────────────────────────┴──────────────────────────────────────────┘
+
+
+================================================================================
+9. DEVELOPMENT & TESTING TOOLS
+================================================================================
+
+  ┌────────────────────────────┬──────────────────────────────────────────┐
+  │ Tool / Technology         │ Purpose                                  │
+  ├────────────────────────────┼──────────────────────────────────────────┤
+  │ pip                         │ Python package manager (requirements.txt)│
+  │ venv                        │ Python virtual environment isolation     │
+  │ pytest 8.0+                │ Python test runner (backend unit tests)  │
+  │ httpx 0.26+                 │ Async HTTP client for FastAPI test client│
+  │ .pytest_cache               │ Pytest result caching                     │
+  │ Git                         │ Version control                           │
+  │ .gitignore                  │ Git ignore rules                          │
+  │ VS Code / Kiro IDE          │ Integrated development environment       │
+  │ Postman / Swagger UI        │ API testing (auto-generated at /docs)    │
+  │ Browser DevTools            │ Frontend debugging, network inspection   │
+  └────────────────────────────┴──────────────────────────────────────────┘
+
+
+================================================================================
+10. CONFIGURATION & DEPLOYMENT
+================================================================================
+
+  ┌────────────────────────────┬──────────────────────────────────────────┐
+  │ Tool / Technology         │ Purpose                                  │
+  ├────────────────────────────┼──────────────────────────────────────────┤
+  │ .env / .env.local           │ Environment variable configuration       │
+  │ Pydantic BaseSettings       │ Typed config loader with defaults        │
+  │ CORS Middleware             │ Cross-Origin Resource Sharing (allow     │
+  │                            │ localhost:3000)                           │
+  │ FastAPI BackgroundTasks     │ (available) async task execution         │
+  │ Docker (optional)           │ Containerised deployment (not required)   │
+  │ Cloud PaaS                  │ Any platform supporting Python 3.11 +    │
+  │                            │ Node.js 18 (Vercel, Railway, Render)     │
+  └────────────────────────────┴──────────────────────────────────────────┘
+
+
+================================================================================
+11. KEY ALGORITHMS & TECHNIQUES
+================================================================================
+
+  • Retrieval-Augmented Generation (RAG)
+      Conditioning LLM responses on retrieved document evidence to prevent
+      hallucination and ensure factual grounding.
+
+  • Dense Vector Retrieval (DPR-style)
+      Encoding queries and chunks into 384-dim vectors and ranking by cosine
+      similarity.
+
+  • Hybrid Re-ranking
+      score = 0.6 × cosine_similarity + 0.4 × (BM25 / 10)
+      Combines semantic and lexical relevance for improved precision.
+
+  • Exact-Match Substring Retrieval
+      ChromaDB $contains filter for roll-number/ID lookups in tabular data,
+      unbounded by TOP_K (limit=500).
+
+  • Sentence-Aware Sliding Window Chunking
+      Prose chunks of ~1000 chars with 150-char overlap to preserve context
+      across boundaries.
+
+  • Tabular Row-Format Serialisation
+      Each Excel/CSV row becomes "ColA: val | ColB: val | ..." so every row
+      is a self-contained, independently retrievable text unit.
+
+  • Deterministic LLM Fallback (BM25 Sentence Selection)
+      When all Groq models are unavailable, scores evidence sentences by
+      token overlap and BM25 to build grounded answers without an LLM.
+
+  • LangGraph StateGraph DAG
+      7-agent linear directed acyclic graph with a shared typed state bus
+      (AgentState) and per-agent audit logging.
+
+  • Three-Tier JWT Authentication
+      Supabase Auth API → JWT decode (no-signature fallback) → DEV_MODE mock.
+
+  • Row Level Security (RLS)
+      PostgreSQL policy enforcement of auth.uid() = user_id on every table
+      for defence-in-depth multi-tenant isolation.
+
+  • User-Isolated Vector Search
+      Every ChromaDB query includes WHERE {"user_id": user_id} to prevent
+      cross-user data leakage.
+
+  • HNSW (Hierarchical Navigable Small World)
+      Approximate nearest-neighbour algorithm used by ChromaDB for sub-linear
+      vector search.
+
+
+================================================================================
+12. COMPLETE DEPENDENCY LIST — BACKEND (requirements.txt)
+================================================================================
+
+  fastapi>=0.109.0
+  uvicorn[standard]>=0.27.0
+  pydantic>=2.6.0
+  pydantic-settings>=2.1.0
+  python-multipart>=0.0.9
+  supabase>=2.3.0
+  pymupdf>=1.23.0
+  python-docx>=1.1.0
+  chromadb>=0.4.22
+  langchain>=0.1.0
+  langchain-community>=0.0.20
+  langchain-core>=0.1.20
+  langchain-groq>=1.1.3
+  groq>=0.37.1
+  langgraph>=0.0.25
+  sentence-transformers>=2.3.0
+  python-dotenv>=1.0.0
+  pytest>=8.0.0
+  httpx>=0.26.0
+  PyJWT>=2.8.0
+  openpyxl>=3.1.0
+  xlrd>=2.0.1
+  pandas>=2.0.0
+
+
+================================================================================
+13. COMPLETE DEPENDENCY LIST — FRONTEND (package.json)
+================================================================================
+
+  Dependencies:
+    @supabase/supabase-js   ^2.39.7
+    axios                   ^1.6.7
+    clsx                    ^2.1.0
+    lucide-react            ^0.330.0
+    next                    14.1.0
+    react                   ^18.2.0
+    react-dom               ^18.2.0
+    tailwind-merge          ^2.2.1
+
+  devDependencies:
+    @types/node             ^20.11.19
+    @types/react            ^18.2.56
+    @types/react-dom        ^18.2.19
+    autoprefixer            ^10.4.17
+    postcss                 ^8.4.35
+    tailwindcss             ^3.4.1
+    typescript              ^5.3.3
+
+
+================================================================================
+14. EXTERNAL SERVICES & APIS
+================================================================================
+
+  • Supabase (https://supabase.com)
+      Hosted PostgreSQL, Auth, and Storage service.
+
+  • Groq API (https://groq.com)
+      Cloud-hosted LLM inference for fast answer generation.
+
+  • Hugging Face Hub (https://huggingface.co)
+      Source of the all-MiniLM-L6-v2 SentenceTransformer model.
+
+  • Google Gemini API (optional, https://ai.google.dev)
+      Optional embedding model fallback (gemini-embedding-001).
+
+
+================================================================================
+15. VERSION CONTROL & REPOSITORY
+================================================================================
+
+  • Git                          Distributed version control
+  • GitHub / GitLab (host)        Remote repository hosting
+  • .gitignore                    Ignores venv/, __pycache__/, node_modules/,
+                                  data/chroma/, data/uploads/, .env
+
+
+================================================================================
+16. SUMMARY TABLE — TECH STACK AT A GLANCE
+================================================================================
+
+  Layer                Technology
+  ──────────────────────────────────────────────────────────────────────────────
+  Frontend             Next.js 14 · React 18 · TypeScript · Tailwind CSS
+                       Supabase JS v2 · Axios · Lucide Icons
+
+  Backend              Python 3.11 · FastAPI · Pydantic v2 · Uvicorn · PyJWT
+
+  AI / ML              LangGraph · LangChain · sentence-transformers
+                       Groq API (qwen, allam, gpt-oss)
+                       Optional: Google Gemini Embeddings
+
+  Vector Database      ChromaDB (HNSW cosine, local persistent)
+
+  Relational Database  Supabase PostgreSQL (RLS, triggers, indexes)
+
+  Authentication       Supabase Auth (JWT) — 3-tier validation
+
+  Document Processing  PyMuPDF · python-docx · openpyxl · stdlib csv
+
+  Orchestration        LangGraph StateGraph DAG (7-agent pipeline)
+
+  Testing              pytest · httpx · Swagger UI
+
+  Dev Environment      VS Code / Kiro · Node.js 18 · Python 3.11 · pip · npm
+
+  Deployment           Cloud PaaS (Python 3.11 + Node.js 18) — no Docker needed
+
+
+================================================================================
+END OF TOOLS AND TECHNOLOGIES DOCUMENT
+================================================================================

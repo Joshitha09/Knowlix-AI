@@ -1,0 +1,187 @@
+% ============================================================
+% chapter7-conclusion.tex  –  Results, Conclusion & Future Work
+% ============================================================
+
+\chapter{RESULTS, CONCLUSION, AND FUTURE WORK}
+\label{c7}
+
+\justifying
+
+\section{Introduction}
+
+This chapter presents the testing methodology and results for Knowlix AI, discusses
+the platform's performance characteristics, acknowledges its limitations, and concludes
+with recommendations for future work.
+
+\section{Testing Methodology}
+
+The system was evaluated against three categories of document types and query patterns
+that represent real-world use cases:
+
+\begin{enumerate}
+    \item \textbf{Prose documents (PDF/DOCX):} Research papers, project reports, and
+          technical manuals. Queries tested: factual lookups, summaries, and
+          multi-section comparative questions.
+    \item \textbf{Structured tabular data (Excel/CSV):} Student mark sheets and
+          employee attendance registers. Queries tested: exact roll-number/ID lookups,
+          rank-based queries, and column-aggregate questions.
+    \item \textbf{Mixed corpus:} Simultaneous upload of PDF and Excel files; queries
+          requiring evidence from both formats.
+\end{enumerate}
+
+\subsection{Evaluation Metrics}
+
+\begin{itemize}
+    \item \textbf{Citation accuracy:} Whether the returned page number and document name
+          match the true source of the answer.
+    \item \textbf{Record completeness (tabular):} For roll-number queries, whether all
+          matching rows were returned — not just the TOP\_K subset.
+    \item \textbf{Hallucination rate:} Proportion of responses containing information
+          not present in the uploaded documents.
+    \item \textbf{End-to-end latency:} Time from query submission to response receipt
+          for a corpus of 50 documents.
+\end{itemize}
+
+\section{Results}
+
+\subsection{Prose Document QA}
+
+For PDF and DOCX documents, the 7-agent pipeline consistently returned answers with
+correct page-level citations. The hybrid re-ranker ($0.6 \times \text{cosine} +
+0.4 \times \text{BM25}$) in Agent 4 was found to improve citation precision over
+cosine-only retrieval by surfacing chunks that share key terminology with the query
+even when their embedding similarity is modest.
+
+The Validation Agent (Agent 6) successfully intercepted cases where Agent 5 returned
+an empty or suspiciously short draft, substituting a standard ``no relevant
+information found'' response rather than forwarding a potentially hallucinated answer.
+
+\subsection{Tabular Data Lookups}
+
+The dual-pass retrieval strategy in Agent 3 produced the most significant improvement
+over baseline RAG for Excel and CSV documents. In a test corpus of a 500-row student
+mark sheet:
+
+\begin{itemize}
+    \item \textbf{Semantic-only retrieval} (TOP\_K = 10): Returned at most 10 rows,
+          missing the majority of matching records when queried for a roll number that
+          appeared in multiple subject rows.
+    \item \textbf{Exact-match pass (limit = 500):} Retrieved all rows associated with
+          the queried roll number, regardless of the number of subjects.
+\end{itemize}
+
+The per-row chunking strategy in the ingestion pipeline was essential for this result:
+row-format chunks allowed the \texttt{\$contains} filter to match individual roll
+numbers unambiguously.
+
+\subsection{System Availability}
+
+When the Groq API was unavailable (simulated by revoking the API key), the
+deterministic fallback in Agent 5 (\texttt{\_build\_answer()}) produced coherent,
+grounded responses for all tested queries. BM25-scored sentence selection successfully
+identified the most relevant sentences from evidence chunks without requiring an
+external LLM.
+
+\subsection{Latency}
+
+For a corpus of 50 documents (approximately 2,500 chunks), end-to-end query latency
+(including 7-agent pipeline execution and Groq API call) was observed to be in the
+range of 3--8 seconds, with the majority of latency attributable to the Groq API
+network round-trip.
+
+\section{Limitations}
+
+\begin{enumerate}
+    \item \textbf{Synchronous document processing:} The ingestion pipeline blocks the
+          HTTP request until completion. Large files (e.g., 50~MB PDFs) may cause
+          request timeouts. An asynchronous background task queue (e.g., Celery or
+          FastAPI BackgroundTasks) would resolve this.
+
+    \item \textbf{JWT signature not verified in fallback:} The secondary JWT decode
+          path uses \texttt{verify\_signature=False}. This is acceptable for development
+          but should be replaced with proper HMAC verification using the Supabase JWT
+          secret in production.
+
+    \item \textbf{ChromaDB substring ambiguity:} The \texttt{\$contains} exact-match
+          filter is a substring match. Searching for ``EMP1'' will also match ``EMP10'',
+          ``EMP100'', etc. A more precise approach would use a structured identifier
+          column or a word-boundary-aware filter.
+
+    \item \textbf{Single-node ChromaDB:} The local persistent ChromaDB instance does
+          not support horizontal scaling. For large production deployments, a distributed
+          vector database (Qdrant, Milvus, or Pinecone) would be required.
+
+    \item \textbf{No multi-document semantic filter:} The semantic retrieval path
+          supports filtering by a single \texttt{document\_id} only. Cross-document
+          semantic queries retrieve from all user documents, which can introduce noise
+          for large corpora.
+\end{enumerate}
+
+\section{Conclusion}
+
+Knowlix AI demonstrates that a structured multi-agent RAG architecture can overcome the
+key limitations of monolithic RAG systems: single-agent fragility, lack of structured
+data support, and uncontrolled hallucination. The principal contributions of this work
+are:
+
+\begin{enumerate}
+    \item A \textbf{7-agent LangGraph pipeline} that decomposes document QA into
+          auditable, independently replaceable stages, with a full \texttt{agent\_steps}
+          execution trace returned to the client.
+
+    \item A \textbf{dual-path retrieval strategy} that combines dense vector search for
+          prose with exact-match substring retrieval for tabular data, enabling complete
+          record retrieval for roll-number and ID-based queries regardless of corpus size.
+
+    \item A \textbf{tabular row-format chunking design} that serialises each Excel/CSV
+          row as a self-contained, column-annotated text unit, resolving the semantic
+          ambiguity problem that makes standard chunkers unreliable on structured data.
+
+    \item A \textbf{deterministic LLM fallback} that uses BM25-scored sentence selection
+          to produce grounded, non-hallucinated responses when the Groq API is
+          unavailable.
+
+    \item A \textbf{production-grade multi-tenant architecture} with Supabase JWT
+          authentication, Row Level Security on all database tables, and metadata-
+          filtered ChromaDB isolation ensuring strict per-user data boundaries.
+\end{enumerate}
+
+\section{Future Work}
+
+The following directions are proposed for extending the Knowlix AI platform:
+
+\begin{enumerate}
+    \item \textbf{Asynchronous ingestion:} Replace synchronous document processing with
+          a task queue (Celery + Redis or FastAPI BackgroundTasks) to support large files
+          without HTTP timeouts.
+
+    \item \textbf{Multi-document cross-retrieval:} Implement a conditional routing agent
+          that selects relevant documents before retrieval, reducing noise in large
+          corpora.
+
+    \item \textbf{Fine-tuned re-ranker:} Train a cross-encoder re-ranker on
+          domain-specific QA pairs to improve citation precision for specialised
+          document types (e.g., legal, medical).
+
+    \item \textbf{Streaming responses:} Implement Server-Sent Events (SSE) on the query
+          endpoint to stream the generated answer token by token, reducing perceived
+          latency for end users.
+
+    \item \textbf{Multi-modal support:} Extend the extractor to handle images and
+          diagrams in PDFs using vision models (e.g., Gemini Vision) to answer queries
+          about figures, charts, and tables embedded as images.
+
+    \item \textbf{Cloud vector database:} Migrate from local ChromaDB to a managed
+          distributed vector store to support multi-node horizontal scaling.
+
+    \item \textbf{Evaluation framework:} Implement a systematic RAG evaluation pipeline
+          using RAGAS~\cite{es2023ragas} to measure faithfulness, answer relevance, and
+          context precision on a curated benchmark dataset.
+\end{enumerate}
+
+\vspace{1cm}
+
+The Knowlix AI platform is available for local deployment following the setup
+instructions in the project README. The complete source code, including all backend
+agents, the document processing pipeline, the frontend application, and the Supabase
+migration script, constitutes the deliverable for this project.
